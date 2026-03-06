@@ -1,0 +1,1028 @@
+{
+  "imagem": "Arquitetura - Imagens\\Arquitetura2.png",
+  "componentes": [
+    {
+      "nome": "Management",
+      "tipo": "api_gateway",
+      "confianca": 0.4,
+      "anomalia": false,
+      "score_risco": -0.05,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass de autenticação no gateway",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "OAuth 2.0",
+            "Mutual TLS",
+            "API key rotation"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de requests",
+          "severidade": "Alta",
+          "contramedidas": [
+            "HTTPS obrigatório",
+            "Schema validation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Sobrecarga por requisições excessivas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "Circuit breakers",
+            "Caching"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a endpoints administrativos",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Restringir admin por IP",
+            "RBAC"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "services",
+      "tipo": "saas_service",
+      "confianca": 0.33,
+      "anomalia": false,
+      "score_risco": -0.058,
+      "ameacas": [
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis expostos ao terceiro",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Avaliar segurança (SOC2)",
+            "Minimizar dados"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do SaaS",
+          "severidade": "Média",
+          "contramedidas": [
+            "Circuit breakers",
+            "Fallbacks"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Authentication",
+      "tipo": "authentication",
+      "confianca": 0.62,
+      "anomalia": false,
+      "score_risco": -0.06,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass do mecanismo de autenticação",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "MFA obrigatório",
+            "Account lockout"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de tokens",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Algoritmos seguros (RS256)",
+            "Token rotation"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Vazamento de credenciais",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Hash bcrypt/Argon2",
+            "Secure vaults"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Escalação via roles",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Menor privilégio",
+            "Auditar roles"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "gateway",
+      "tipo": "api_gateway",
+      "confianca": 0.41,
+      "anomalia": true,
+      "score_risco": 0.038,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass de autenticação no gateway",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "OAuth 2.0",
+            "Mutual TLS",
+            "API key rotation"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de requests",
+          "severidade": "Alta",
+          "contramedidas": [
+            "HTTPS obrigatório",
+            "Schema validation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Sobrecarga por requisições excessivas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "Circuit breakers",
+            "Caching"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a endpoints administrativos",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Restringir admin por IP",
+            "RBAC"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Publish",
+      "tipo": "api",
+      "confianca": 0.33,
+      "anomalia": false,
+      "score_risco": -0.075,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Chamadas com credenciais falsificadas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "JWT tokens",
+            "API key management"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de payloads",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Schema validation",
+            "Input sanitization"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis nas respostas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Response filtering",
+            "CORS restritivo"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a funcionalidades restritas",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "RBAC por endpoint",
+            "OWASP API Top 10"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "interfaces",
+      "tipo": "api",
+      "confianca": 0.46,
+      "anomalia": false,
+      "score_risco": -0.023,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Chamadas com credenciais falsificadas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "JWT tokens",
+            "API key management"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de payloads",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Schema validation",
+            "Input sanitization"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis nas respostas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Response filtering",
+            "CORS restritivo"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a funcionalidades restritas",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "RBAC por endpoint",
+            "OWASP API Top 10"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Web",
+      "tipo": "api",
+      "confianca": 0.33,
+      "anomalia": false,
+      "score_risco": -0.093,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Chamadas com credenciais falsificadas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "JWT tokens",
+            "API key management"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de payloads",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Schema validation",
+            "Input sanitization"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis nas respostas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Response filtering",
+            "CORS restritivo"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a funcionalidades restritas",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "RBAC por endpoint",
+            "OWASP API Top 10"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "REST",
+      "tipo": "api",
+      "confianca": 0.75,
+      "anomalia": false,
+      "score_risco": -0.008,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Chamadas com credenciais falsificadas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "JWT tokens",
+            "API key management"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de payloads",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Schema validation",
+            "Input sanitization"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis nas respostas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Response filtering",
+            "CORS restritivo"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a funcionalidades restritas",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "RBAC por endpoint",
+            "OWASP API Top 10"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Resource",
+      "tipo": "network",
+      "confianca": 0.32,
+      "anomalia": false,
+      "score_risco": -0.008,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "SOAP",
+      "tipo": "api",
+      "confianca": 0.47,
+      "anomalia": true,
+      "score_risco": 0.013,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Chamadas com credenciais falsificadas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "JWT tokens",
+            "API key management"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de payloads",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Schema validation",
+            "Input sanitization"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis nas respostas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Response filtering",
+            "CORS restritivo"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a funcionalidades restritas",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "RBAC por endpoint",
+            "OWASP API Top 10"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Backend Systems",
+      "tipo": "saas_service",
+      "confianca": 0.44,
+      "anomalia": false,
+      "score_risco": -0.029,
+      "ameacas": [
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis expostos ao terceiro",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Avaliar segurança (SOC2)",
+            "Minimizar dados"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do SaaS",
+          "severidade": "Média",
+          "contramedidas": [
+            "Circuit breakers",
+            "Fallbacks"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "API Management",
+      "tipo": "api_gateway",
+      "confianca": 0.64,
+      "anomalia": false,
+      "score_risco": -0.039,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass de autenticação no gateway",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "OAuth 2.0",
+            "Mutual TLS",
+            "API key rotation"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de requests",
+          "severidade": "Alta",
+          "contramedidas": [
+            "HTTPS obrigatório",
+            "Schema validation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Sobrecarga por requisições excessivas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "Circuit breakers",
+            "Caching"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a endpoints administrativos",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Restringir admin por IP",
+            "RBAC"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Azure services",
+      "tipo": "saas_service",
+      "confianca": 0.45,
+      "anomalia": false,
+      "score_risco": -0.01,
+      "ameacas": [
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis expostos ao terceiro",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Avaliar segurança (SOC2)",
+            "Minimizar dados"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do SaaS",
+          "severidade": "Média",
+          "contramedidas": [
+            "Circuit breakers",
+            "Fallbacks"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "services Authentication",
+      "tipo": "authentication",
+      "confianca": 0.36,
+      "anomalia": true,
+      "score_risco": 0.004,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass do mecanismo de autenticação",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "MFA obrigatório",
+            "Account lockout"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de tokens",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Algoritmos seguros (RS256)",
+            "Token rotation"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Vazamento de credenciais",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Hash bcrypt/Argon2",
+            "Secure vaults"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Escalação via roles",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Menor privilégio",
+            "Auditar roles"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Authentication orchestration",
+      "tipo": "authentication",
+      "confianca": 0.32,
+      "anomalia": false,
+      "score_risco": -0.041,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass do mecanismo de autenticação",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "MFA obrigatório",
+            "Account lockout"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de tokens",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Algoritmos seguros (RS256)",
+            "Token rotation"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Vazamento de credenciais",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Hash bcrypt/Argon2",
+            "Secure vaults"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Escalação via roles",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Menor privilégio",
+            "Auditar roles"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Publish interfaces",
+      "tipo": "api",
+      "confianca": 0.74,
+      "anomalia": false,
+      "score_risco": -0.029,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Chamadas com credenciais falsificadas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "JWT tokens",
+            "API key management"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de payloads",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Schema validation",
+            "Input sanitization"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis nas respostas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Response filtering",
+            "CORS restritivo"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a funcionalidades restritas",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "RBAC por endpoint",
+            "OWASP API Top 10"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "interfaces Web",
+      "tipo": "api",
+      "confianca": 0.49,
+      "anomalia": false,
+      "score_risco": -0.037,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Chamadas com credenciais falsificadas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "JWT tokens",
+            "API key management"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de payloads",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Schema validation",
+            "Input sanitization"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis nas respostas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Response filtering",
+            "CORS restritivo"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a funcionalidades restritas",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "RBAC por endpoint",
+            "OWASP API Top 10"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "REST 4)",
+      "tipo": "api",
+      "confianca": 0.75,
+      "anomalia": false,
+      "score_risco": -0.056,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Chamadas com credenciais falsificadas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "JWT tokens",
+            "API key management"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de payloads",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Schema validation",
+            "Input sanitization"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis nas respostas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Response filtering",
+            "CORS restritivo"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a funcionalidades restritas",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "RBAC por endpoint",
+            "OWASP API Top 10"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "4) Resource",
+      "tipo": "network",
+      "confianca": 0.32,
+      "anomalia": false,
+      "score_risco": -0.027,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Resource group",
+      "tipo": "network",
+      "confianca": 0.63,
+      "anomalia": false,
+      "score_risco": -0.03,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "SOAP “A",
+      "tipo": "api",
+      "confianca": 0.43,
+      "anomalia": false,
+      "score_risco": -0.003,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Chamadas com credenciais falsificadas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "JWT tokens",
+            "API key management"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de payloads",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Schema validation",
+            "Input sanitization"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis nas respostas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Response filtering",
+            "CORS restritivo"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a funcionalidades restritas",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "RBAC por endpoint",
+            "OWASP API Top 10"
+          ]
+        }
+      ]
+    }
+  ]
+}

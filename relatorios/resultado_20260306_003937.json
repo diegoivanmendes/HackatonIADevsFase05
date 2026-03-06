@@ -1,0 +1,2817 @@
+{
+  "imagem": "Arquitetura - Imagens\\Arquitetura1.png",
+  "componentes": [
+    {
+      "nome": "Usuarios",
+      "tipo": "user",
+      "confianca": 0.5,
+      "anomalia": true,
+      "score_risco": 0.04,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Roubo de credenciais por phishing",
+          "severidade": "Alta",
+          "contramedidas": [
+            "MFA",
+            "Treinamento de segurança",
+            "Monitorar logins suspeitos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Usuário nega ter realizado ação",
+          "severidade": "Média",
+          "contramedidas": [
+            "Logging de ações",
+            "Trilha de auditoria"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Shield",
+      "tipo": "firewall",
+      "confianca": 0.41,
+      "anomalia": true,
+      "score_risco": 0.006,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass por técnicas de evasão",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Regras atualizadas",
+            "Deep packet inspection"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque volumétrico",
+          "severidade": "Alta",
+          "contramedidas": [
+            "DDoS protection",
+            "Auto-scaling"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Amazon",
+      "tipo": "database",
+      "confianca": 0.42,
+      "anomalia": false,
+      "score_risco": -0.036,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "GloudFront",
+      "tipo": "firewall",
+      "confianca": 0.44,
+      "anomalia": false,
+      "score_risco": -0.006,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass por técnicas de evasão",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Regras atualizadas",
+            "Deep packet inspection"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque volumétrico",
+          "severidade": "Alta",
+          "contramedidas": [
+            "DDoS protection",
+            "Auto-scaling"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "WAF",
+      "tipo": "firewall",
+      "confianca": 0.58,
+      "anomalia": false,
+      "score_risco": -0.012,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass por técnicas de evasão",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Regras atualizadas",
+            "Deep packet inspection"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque volumétrico",
+          "severidade": "Alta",
+          "contramedidas": [
+            "DDoS protection",
+            "Auto-scaling"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Private",
+      "tipo": "network",
+      "confianca": 0.31,
+      "anomalia": false,
+      "score_risco": -0.076,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Availability",
+      "tipo": "network",
+      "confianca": 0.44,
+      "anomalia": true,
+      "score_risco": 0.047,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "CloudTrail",
+      "tipo": "monitoring",
+      "confianca": 0.59,
+      "anomalia": false,
+      "score_risco": -0.064,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação ou exclusão de logs",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Storage imutável (WORM)",
+            "SIEM"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis em dashboards",
+          "severidade": "Média",
+          "contramedidas": [
+            "RBAC para dashboards",
+            "Mascarar dados"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Subnet",
+      "tipo": "network",
+      "confianca": 0.62,
+      "anomalia": false,
+      "score_risco": -0.019,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Management",
+      "tipo": "api_gateway",
+      "confianca": 0.4,
+      "anomalia": false,
+      "score_risco": -0.026,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass de autenticação no gateway",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "OAuth 2.0",
+            "Mutual TLS",
+            "API key rotation"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de requests",
+          "severidade": "Alta",
+          "contramedidas": [
+            "HTTPS obrigatório",
+            "Schema validation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Sobrecarga por requisições excessivas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "Circuit breakers",
+            "Caching"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a endpoints administrativos",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Restringir admin por IP",
+            "RBAC"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Service",
+      "tipo": "api",
+      "confianca": 0.4,
+      "anomalia": false,
+      "score_risco": -0.042,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Chamadas com credenciais falsificadas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "JWT tokens",
+            "API key management"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de payloads",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Schema validation",
+            "Input sanitization"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis nas respostas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Response filtering",
+            "CORS restritivo"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a funcionalidades restritas",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "RBAC por endpoint",
+            "OWASP API Top 10"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Server)",
+      "tipo": "web_server",
+      "confianca": 0.46,
+      "anomalia": false,
+      "score_risco": -0.001,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Servidor comprometido se passando por legítimo",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Certificados TLS",
+            "Monitorar integridade"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Injeção de código (SQL Injection, XSS)",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Validação de entradas",
+            "Prepared statements",
+            "WAF"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Exposição de dados em mensagens de erro",
+          "severidade": "Média",
+          "contramedidas": [
+            "Tratamento genérico de erros",
+            "Remover headers de versão"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque DDoS",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "CDN/WAF",
+            "Auto-scaling"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Escalação de privilégio via vulnerabilidade",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Menor privilégio",
+            "Patches atualizados",
+            "Pen testing"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Backup",
+      "tipo": "backup",
+      "confianca": 0.36,
+      "anomalia": true,
+      "score_risco": 0.038,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Corrupção de backups",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Verificação de integridade",
+            "Storage imutável"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado a backups",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Criptografar backups",
+            "IAM restritivo"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "SIP",
+      "tipo": "web_server",
+      "confianca": 0.38,
+      "anomalia": true,
+      "score_risco": 0.022,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Servidor comprometido se passando por legítimo",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Certificados TLS",
+            "Monitorar integridade"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Injeção de código (SQL Injection, XSS)",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Validação de entradas",
+            "Prepared statements",
+            "WAF"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Exposição de dados em mensagens de erro",
+          "severidade": "Média",
+          "contramedidas": [
+            "Tratamento genérico de erros",
+            "Remover headers de versão"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque DDoS",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "CDN/WAF",
+            "Auto-scaling"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Escalação de privilégio via vulnerabilidade",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Menor privilégio",
+            "Patches atualizados",
+            "Pen testing"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Elastic",
+      "tipo": "database",
+      "confianca": 0.61,
+      "anomalia": true,
+      "score_risco": 0.034,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "RDS",
+      "tipo": "database",
+      "confianca": 0.75,
+      "anomalia": false,
+      "score_risco": -0.053,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "ElastiCache",
+      "tipo": "database",
+      "confianca": 0.76,
+      "anomalia": false,
+      "score_risco": -0.062,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "File",
+      "tipo": "database",
+      "confianca": 0.32,
+      "anomalia": true,
+      "score_risco": 0.006,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "System",
+      "tipo": "database",
+      "confianca": 0.38,
+      "anomalia": false,
+      "score_risco": -0.009,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "(memcached)",
+      "tipo": "database",
+      "confianca": 0.32,
+      "anomalia": false,
+      "score_risco": -0.044,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Amazon,",
+      "tipo": "database",
+      "confianca": 0.39,
+      "anomalia": false,
+      "score_risco": -0.041,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "weeds",
+      "tipo": "database",
+      "confianca": 0.31,
+      "anomalia": false,
+      "score_risco": -0.033,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Subne}",
+      "tipo": "network",
+      "confianca": 0.39,
+      "anomalia": true,
+      "score_risco": 0.026,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Balancer",
+      "tipo": "api_gateway",
+      "confianca": 0.36,
+      "anomalia": false,
+      "score_risco": -0.014,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass de autenticação no gateway",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "OAuth 2.0",
+            "Mutual TLS",
+            "API key rotation"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de requests",
+          "severidade": "Alta",
+          "contramedidas": [
+            "HTTPS obrigatório",
+            "Schema validation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Sobrecarga por requisições excessivas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "Circuit breakers",
+            "Caching"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a endpoints administrativos",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Restringir admin por IP",
+            "RBAC"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "SEI/SIP",
+      "tipo": "web_server",
+      "confianca": 0.44,
+      "anomalia": false,
+      "score_risco": -0.04,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Servidor comprometido se passando por legítimo",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Certificados TLS",
+            "Monitorar integridade"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Injeção de código (SQL Injection, XSS)",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Validação de entradas",
+            "Prepared statements",
+            "WAF"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Exposição de dados em mensagens de erro",
+          "severidade": "Média",
+          "contramedidas": [
+            "Tratamento genérico de erros",
+            "Remover headers de versão"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque DDoS",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "CDN/WAF",
+            "Auto-scaling"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Escalação de privilégio via vulnerabilidade",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Menor privilégio",
+            "Patches atualizados",
+            "Pen testing"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "CloudWatch",
+      "tipo": "monitoring",
+      "confianca": 0.58,
+      "anomalia": false,
+      "score_risco": -0.016,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação ou exclusão de logs",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Storage imutável (WORM)",
+            "SIEM"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis em dashboards",
+          "severidade": "Média",
+          "contramedidas": [
+            "RBAC para dashboards",
+            "Mascarar dados"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "(_\\ Usuarios",
+      "tipo": "user",
+      "confianca": 0.5,
+      "anomalia": true,
+      "score_risco": 0.049,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Roubo de credenciais por phishing",
+          "severidade": "Alta",
+          "contramedidas": [
+            "MFA",
+            "Treinamento de segurança",
+            "Monitorar logins suspeitos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Usuário nega ter realizado ação",
+          "severidade": "Média",
+          "contramedidas": [
+            "Logging de ações",
+            "Trilha de auditoria"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Usuarios SEI",
+      "tipo": "user",
+      "confianca": 0.42,
+      "anomalia": true,
+      "score_risco": 0.033,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Roubo de credenciais por phishing",
+          "severidade": "Alta",
+          "contramedidas": [
+            "MFA",
+            "Treinamento de segurança",
+            "Monitorar logins suspeitos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Usuário nega ter realizado ação",
+          "severidade": "Média",
+          "contramedidas": [
+            "Logging de ações",
+            "Trilha de auditoria"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "AWS Shield",
+      "tipo": "firewall",
+      "confianca": 0.57,
+      "anomalia": true,
+      "score_risco": 0.008,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass por técnicas de evasão",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Regras atualizadas",
+            "Deep packet inspection"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque volumétrico",
+          "severidade": "Alta",
+          "contramedidas": [
+            "DDoS protection",
+            "Auto-scaling"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Amazon GloudFront",
+      "tipo": "firewall",
+      "confianca": 0.47,
+      "anomalia": true,
+      "score_risco": 0.045,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass por técnicas de evasão",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Regras atualizadas",
+            "Deep packet inspection"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque volumétrico",
+          "severidade": "Alta",
+          "contramedidas": [
+            "DDoS protection",
+            "Auto-scaling"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "GloudFront WAF",
+      "tipo": "firewall",
+      "confianca": 0.5,
+      "anomalia": true,
+      "score_risco": 0.011,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass por técnicas de evasão",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Regras atualizadas",
+            "Deep packet inspection"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque volumétrico",
+          "severidade": "Alta",
+          "contramedidas": [
+            "DDoS protection",
+            "Auto-scaling"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Virtual Private",
+      "tipo": "network",
+      "confianca": 0.53,
+      "anomalia": false,
+      "score_risco": -0.011,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Private én)",
+      "tipo": "network",
+      "confianca": 0.31,
+      "anomalia": false,
+      "score_risco": -0.021,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Availabilty Zone",
+      "tipo": "network",
+      "confianca": 0.47,
+      "anomalia": false,
+      "score_risco": -0.063,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Zone Availability",
+      "tipo": "network",
+      "confianca": 0.63,
+      "anomalia": false,
+      "score_risco": -0.056,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Public Subhet",
+      "tipo": "network",
+      "confianca": 0.31,
+      "anomalia": false,
+      "score_risco": -0.006,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "(Fy Subnet",
+      "tipo": "network",
+      "confianca": 0.6,
+      "anomalia": false,
+      "score_risco": -0.03,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Subnet rt",
+      "tipo": "network",
+      "confianca": 0.55,
+      "anomalia": false,
+      "score_risco": -0.04,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Load Management",
+      "tipo": "api_gateway",
+      "confianca": 0.35,
+      "anomalia": false,
+      "score_risco": -0.074,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass de autenticação no gateway",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "OAuth 2.0",
+            "Mutual TLS",
+            "API key rotation"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de requests",
+          "severidade": "Alta",
+          "contramedidas": [
+            "HTTPS obrigatório",
+            "Schema validation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Sobrecarga por requisições excessivas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "Circuit breakers",
+            "Caching"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a endpoints administrativos",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Restringir admin por IP",
+            "RBAC"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Management aiancer",
+      "tipo": "api_gateway",
+      "confianca": 0.32,
+      "anomalia": false,
+      "score_risco": -0.022,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass de autenticação no gateway",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "OAuth 2.0",
+            "Mutual TLS",
+            "API key rotation"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de requests",
+          "severidade": "Alta",
+          "contramedidas": [
+            "HTTPS obrigatório",
+            "Schema validation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Sobrecarga por requisições excessivas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "Circuit breakers",
+            "Caching"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a endpoints administrativos",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Restringir admin por IP",
+            "RBAC"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Service mt",
+      "tipo": "api",
+      "confianca": 0.4,
+      "anomalia": false,
+      "score_risco": -0.022,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Chamadas com credenciais falsificadas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "JWT tokens",
+            "API key management"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de payloads",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Schema validation",
+            "Input sanitization"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis nas respostas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Response filtering",
+            "CORS restritivo"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a funcionalidades restritas",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "RBAC por endpoint",
+            "OWASP API Top 10"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "(API Server)",
+      "tipo": "web_server",
+      "confianca": 0.33,
+      "anomalia": true,
+      "score_risco": 0.031,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Servidor comprometido se passando por legítimo",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Certificados TLS",
+            "Monitorar integridade"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Injeção de código (SQL Injection, XSS)",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Validação de entradas",
+            "Prepared statements",
+            "WAF"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Exposição de dados em mensagens de erro",
+          "severidade": "Média",
+          "contramedidas": [
+            "Tratamento genérico de erros",
+            "Remover headers de versão"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque DDoS",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "CDN/WAF",
+            "Auto-scaling"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Escalação de privilégio via vulnerabilidade",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Menor privilégio",
+            "Patches atualizados",
+            "Pen testing"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "SIP SEI/",
+      "tipo": "web_server",
+      "confianca": 0.54,
+      "anomalia": true,
+      "score_risco": 0.044,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Servidor comprometido se passando por legítimo",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Certificados TLS",
+            "Monitorar integridade"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Injeção de código (SQL Injection, XSS)",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Validação de entradas",
+            "Prepared statements",
+            "WAF"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Exposição de dados em mensagens de erro",
+          "severidade": "Média",
+          "contramedidas": [
+            "Tratamento genérico de erros",
+            "Remover headers de versão"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque DDoS",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "CDN/WAF",
+            "Auto-scaling"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Escalação de privilégio via vulnerabilidade",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Menor privilégio",
+            "Patches atualizados",
+            "Pen testing"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "i] Elastic",
+      "tipo": "database",
+      "confianca": 0.59,
+      "anomalia": false,
+      "score_risco": -0.054,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Elastic RDS",
+      "tipo": "database",
+      "confianca": 0.68,
+      "anomalia": false,
+      "score_risco": -0.019,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "RDS ElastiCache",
+      "tipo": "database",
+      "confianca": 0.76,
+      "anomalia": false,
+      "score_risco": -0.05,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "ElastiCache Solr",
+      "tipo": "database",
+      "confianca": 0.71,
+      "anomalia": false,
+      "score_risco": -0.03,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "File System",
+      "tipo": "database",
+      "confianca": 0.49,
+      "anomalia": false,
+      "score_risco": -0.034,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "System (Primary)",
+      "tipo": "database",
+      "confianca": 0.33,
+      "anomalia": false,
+      "score_risco": -0.064,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "(memcached) Pog",
+      "tipo": "database",
+      "confianca": 0.31,
+      "anomalia": true,
+      "score_risco": 0.003,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Pog Amazon,",
+      "tipo": "database",
+      "confianca": 0.34,
+      "anomalia": true,
+      "score_risco": 0.002,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "SQL Injection ou modificação não autorizada",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Prepared statements",
+            "RBAC",
+            "Backups"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Acesso não autorizado aos dados",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Criptografia em repouso",
+            "Network isolation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Indisponibilidade do banco",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Replicação Multi-AZ",
+            "Read replicas",
+            "Backups automáticos"
+          ]
+        },
+        {
+          "stride": "R",
+          "categoria": "Repudiation",
+          "propriedade": "Não-repúdio",
+          "ameaca": "Alterações sem trilha de auditoria",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Audit logging",
+            "Change data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Amazon, Simple",
+      "tipo": "message_queue",
+      "confianca": 0.32,
+      "anomalia": false,
+      "score_risco": -0.023,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Injeção de mensagens maliciosas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Validar mensagens",
+            "Dead letter queue"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Leitura não autorizada de mensagens",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Criptografia",
+            "Políticas de acesso"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "subi Subne}",
+      "tipo": "network",
+      "confianca": 0.32,
+      "anomalia": false,
+      "score_risco": -0.032,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Subne} [oko]",
+      "tipo": "network",
+      "confianca": 0.39,
+      "anomalia": false,
+      "score_risco": -0.049,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Spoofing de IP",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Security groups",
+            "VPC flow logs"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Interceptação de tráfego",
+          "severidade": "Alta",
+          "contramedidas": [
+            "TLS em todo tráfego",
+            "VPN"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Movimento lateral após comprometimento",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Micro-segmentação",
+            "Zero-trust",
+            "IDS/IPS"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Balancer hon",
+      "tipo": "api_gateway",
+      "confianca": 0.34,
+      "anomalia": false,
+      "score_risco": -0.01,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Bypass de autenticação no gateway",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "OAuth 2.0",
+            "Mutual TLS",
+            "API key rotation"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação de requests",
+          "severidade": "Alta",
+          "contramedidas": [
+            "HTTPS obrigatório",
+            "Schema validation"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Sobrecarga por requisições excessivas",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "Circuit breakers",
+            "Caching"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Acesso a endpoints administrativos",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Restringir admin por IP",
+            "RBAC"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Sarver) SEI/SIP",
+      "tipo": "web_server",
+      "confianca": 0.38,
+      "anomalia": true,
+      "score_risco": 0.036,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Servidor comprometido se passando por legítimo",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Certificados TLS",
+            "Monitorar integridade"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Injeção de código (SQL Injection, XSS)",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Validação de entradas",
+            "Prepared statements",
+            "WAF"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Exposição de dados em mensagens de erro",
+          "severidade": "Média",
+          "contramedidas": [
+            "Tratamento genérico de erros",
+            "Remover headers de versão"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque DDoS",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "CDN/WAF",
+            "Auto-scaling"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Escalação de privilégio via vulnerabilidade",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Menor privilégio",
+            "Patches atualizados",
+            "Pen testing"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "SEI/SIP roc",
+      "tipo": "web_server",
+      "confianca": 0.37,
+      "anomalia": false,
+      "score_risco": -0.008,
+      "ameacas": [
+        {
+          "stride": "S",
+          "categoria": "Spoofing",
+          "propriedade": "Autenticação",
+          "ameaca": "Servidor comprometido se passando por legítimo",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Certificados TLS",
+            "Monitorar integridade"
+          ]
+        },
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Injeção de código (SQL Injection, XSS)",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Validação de entradas",
+            "Prepared statements",
+            "WAF"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Exposição de dados em mensagens de erro",
+          "severidade": "Média",
+          "contramedidas": [
+            "Tratamento genérico de erros",
+            "Remover headers de versão"
+          ]
+        },
+        {
+          "stride": "D",
+          "categoria": "Denial of Service",
+          "propriedade": "Disponibilidade",
+          "ameaca": "Ataque DDoS",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Rate limiting",
+            "CDN/WAF",
+            "Auto-scaling"
+          ]
+        },
+        {
+          "stride": "E",
+          "categoria": "Elevation of Privilege",
+          "propriedade": "Autorização",
+          "ameaca": "Escalação de privilégio via vulnerabilidade",
+          "severidade": "Crítica",
+          "contramedidas": [
+            "Menor privilégio",
+            "Patches atualizados",
+            "Pen testing"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "tee CloudWatch",
+      "tipo": "monitoring",
+      "confianca": 0.55,
+      "anomalia": false,
+      "score_risco": -0.035,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação ou exclusão de logs",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Storage imutável (WORM)",
+            "SIEM"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis em dashboards",
+          "severidade": "Média",
+          "contramedidas": [
+            "RBAC para dashboards",
+            "Mascarar dados"
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "CloudWatch =D)",
+      "tipo": "monitoring",
+      "confianca": 0.58,
+      "anomalia": true,
+      "score_risco": 0.022,
+      "ameacas": [
+        {
+          "stride": "T",
+          "categoria": "Tampering",
+          "propriedade": "Integridade",
+          "ameaca": "Manipulação ou exclusão de logs",
+          "severidade": "Alta",
+          "contramedidas": [
+            "Storage imutável (WORM)",
+            "SIEM"
+          ]
+        },
+        {
+          "stride": "I",
+          "categoria": "Information Disclosure",
+          "propriedade": "Confidencialidade",
+          "ameaca": "Dados sensíveis em dashboards",
+          "severidade": "Média",
+          "contramedidas": [
+            "RBAC para dashboards",
+            "Mascarar dados"
+          ]
+        }
+      ]
+    }
+  ]
+}
