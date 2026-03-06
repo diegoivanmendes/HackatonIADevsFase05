@@ -1,0 +1,6 @@
+opencv-python
+pytesseract
+Pillow
+numpy
+scikit-learn
+reportlab
